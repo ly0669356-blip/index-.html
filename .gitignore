@@ -2,10 +2,17 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Image Rebuild Studio — 4K Neon Pro Edition</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#795cff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Image Rebuild Studio">
+<link id="dynamicManifestLink" rel="manifest" href="./manifest.json">
+<link id="dynamicAppleIcon" rel="apple-touch-icon" href="./icon-192.png">
+<link id="dynamicFavicon" rel="icon" type="image/png" href="./icon-192.png">
+<title>Image Rebuild Studio — 4K PWA</title>
 
-<!-- خطوط عالمية احترافية للعربية والإنجليزية -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@700;800&family=Cairo:wght@700;800;900&family=Changa:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@700&family=Montserrat:wght@700;800;900&family=Oswald:wght@700&family=Playfair+Display:wght@700;800&family=Poppins:wght@700;800&family=Tajawal:wght@700;800;900&display=swap" rel="stylesheet">
@@ -20,6 +27,7 @@
  --accent-hover:#6544f5;
  --gold:#f59e0b;
  --success:#10b981;
+ --cyan:#38bdf8;
  --text:#f5f7ff;
  --muted:#9aa7c4;
 }
@@ -29,35 +37,71 @@ body{
  background:var(--bg);
  color:var(--text);
  font-family:'Cairo',Tahoma,Arial,sans-serif;
+ padding-bottom:env(safe-area-inset-bottom);
 }
 header{
- padding:18px 24px;
+ padding:16px 24px;
  border-bottom:1px solid var(--line);
  background:linear-gradient(90deg,#0f172a,#16203a);
  display:flex;
  flex-wrap:wrap;
  align-items:center;
  justify-content:space-between;
- gap:12px;
+ gap:14px;
+}
+.brand-wrap{
+ display:flex;
+ align-items:center;
+ gap:14px;
+}
+.header-app-icon{
+ width:52px;
+ height:52px;
+ border-radius:14px;
+ object-fit:cover;
+ border:2px solid rgba(255,255,255,.22);
+ box-shadow:0 8px 20px rgba(0,0,0,.45);
+ background:#151e33;
+ flex-shrink:0;
 }
 header h1{
- margin:0 0 4px;
- font-size:21px;
+ margin:0 0 3px;
+ font-size:20px;
  font-weight:800;
  display:flex;
  align-items:center;
- gap:10px;
+ gap:9px;
+ flex-wrap:wrap;
 }
 .badge-4k{
  background:linear-gradient(135deg,#f59e0b,#d97706);
  color:#0b0f19;
- font-size:11px;
+ font-size:10.5px;
  font-weight:900;
- padding:3px 9px;
+ padding:2px 8px;
  border-radius:6px;
  letter-spacing:.5px;
 }
-header p{margin:0;color:var(--muted);font-size:12.5px}
+header p{margin:0;color:var(--muted);font-size:12px}
+
+.header-actions{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+}
+.install-btn{
+ background:linear-gradient(135deg,#10b981,#059669);
+ color:#042013;
+ padding:10px 15px;
+ border-radius:10px;
+ font-weight:900;
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ box-shadow:0 6px 18px rgba(16,185,129,.25);
+}
+.install-btn:hover:not(:disabled){filter:brightness(1.08)}
 
 main{
  max-width:1540px;
@@ -83,6 +127,7 @@ h2{
  display:flex;
  align-items:center;
  justify-content:space-between;
+ gap:8px;
 }
 .section-box{
  background:var(--card);
@@ -141,6 +186,53 @@ input[type=range]{
  grid-template-columns:1fr 1fr 1fr;
  gap:8px;
 }
+
+.app-icon-preview-box{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ background:#070c17;
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:10px;
+ margin-top:8px;
+}
+.app-icon-mock{
+ width:64px;
+ height:64px;
+ border-radius:16px;
+ object-fit:cover;
+ border:2px solid rgba(255,255,255,.25);
+ box-shadow:0 8px 18px rgba(0,0,0,.5);
+ background:#151e33;
+ flex-shrink:0;
+}
+.app-icon-meta{
+ flex:1;
+ font-size:11.5px;
+ color:var(--muted);
+ line-height:1.65;
+}
+.app-icon-meta strong{
+ display:block;
+ color:#f8fafc;
+ font-size:12.5px;
+ margin-bottom:2px;
+}
+
+.diag-box{
+ background:#070c17;
+ border:1px solid #334155;
+ border-radius:10px;
+ padding:10px;
+ font-size:11.5px;
+ color:#cbd5e1;
+ line-height:1.7;
+ margin-top:8px;
+}
+.diag-ok{color:#34d399;font-weight:800}
+.diag-warn{color:#fbbf24;font-weight:800}
+
 .neon-bar{
  display:flex;
  align-items:center;
@@ -215,7 +307,6 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 }
 .actions button{flex:1 1 auto}
 
-/* منطقة المعاينة */
 .preview-header{
  display:flex;
  justify-content:space-between;
@@ -269,7 +360,6 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
  z-index:1;
 }
 
-/* نص العنوان الحر الحركة */
 .art-title{
  position:absolute;
  z-index:5;
@@ -298,7 +388,6 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
  pointer-events:none;
 }
 
-/* حركات الموشن للعنوان */
 @keyframes textPulse {
  0%, 100% { transform: translate(-50%,-50%) scale(1); }
  50% { transform: translate(-50%,-50%) scale(1.05); }
@@ -321,7 +410,6 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .art-title.t-anim-neon  { animation: textNeonPulse 1.7s infinite ease-in-out; }
 .art-title.t-anim-flash { animation: textFlash 1.6s infinite ease-in-out; }
 
-/* زر الدعوة لاتخاذ إجراء + تحريك النص بداخله */
 .cta{
  position:absolute;
  z-index:4;
@@ -364,7 +452,6 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
  outline-color:#fbbf24;
 }
 
-/* الشعار: الطبقة الأولى دائماً فوق جميع العناصر */
 .art-logo{
  position:absolute;
  z-index:20;
@@ -407,7 +494,6 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
  border:1px solid rgba(16,185,129,.45);
 }
 
-/* حركات الموشن للأزرار */
 @keyframes motionPulse {
  0%, 100% { transform: translateX(-50%) scale(1); }
  50% { transform: translateX(-50%) scale(1.06); }
@@ -503,15 +589,53 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 <body>
 
 <header>
- <div>
-  <h1>Image Rebuild Studio <span class="badge-4k">4K NEON PRO</span></h1>
-  <p>تحريك حر للعنوان، تحريك النص داخل الزر، خطوط عالمية وإضاءة نيون، وتصدير 4K مطابق للمعاينة 100%</p>
+ <div class="brand-wrap">
+  <img id="headerAppIcon" class="header-app-icon" alt="أيقونة التطبيق">
+  <div>
+   <h1>Image Rebuild Studio <span class="badge-4k">4K PWA APP</span></h1>
+   <p>تثبيت فعلي على الكمبيوتر والموبايل والتابلت بأيقونة حقيقية في وسط التطبيقات وتصدير 4K مطابق 100%</p>
+  </div>
+ </div>
+ <div class="header-actions">
+  <button type="button" class="install-btn" id="installAppBtn">📲 تثبيت التطبيق الآن</button>
+  <button type="button" class="gold" id="downloadPwaBundleBtn">📦 تنزيل ملفات PWA الكاملة</button>
  </div>
 </header>
 
 <main>
 
 <section class="panel">
+
+ <!-- 0. تثبيت التطبيق الفعلي وحزمة PWA -->
+ <div class="section-box">
+  <h2>
+   <span>0. التثبيت الفعلي وأيقونة التطبيق</span>
+   <span class="status-pill unlocked" id="pwaModeBadge">فحص البيئة...</span>
+  </h2>
+  <div class="row">
+   <div class="field">
+    <label>اسم التطبيق في قائمة التطبيقات</label>
+    <input type="text" id="appNameInput" value="Image Rebuild Studio">
+   </div>
+   <div class="field">
+    <label>صورة أيقونة التطبيق (1:1)</label>
+    <input type="file" id="appIconInput" accept="image/*">
+   </div>
+  </div>
+  <div class="app-icon-preview-box">
+   <img id="appIconPreview" class="app-icon-mock" alt="معاينة أيقونة التطبيق">
+   <div class="app-icon-meta">
+    <strong id="appIconTitleLabel">Image Rebuild Studio</strong>
+    <span>يُنشئ ملفات <code>manifest.json</code> و <code>sw.js</code> و <code>icon-192.png</code> و <code>icon-512.png</code> لظهور أيقونة حقيقية في وسط التطبيقات.</span>
+   </div>
+  </div>
+  <div class="actions">
+   <button type="button" class="success" id="applyIconBtn">حفظ وتطبيق الأيقونة ✓</button>
+   <button type="button" class="secondary" id="downloadManifestBtn">تنزيل manifest.json</button>
+   <button type="button" class="secondary" id="downloadSwBtn">تنزيل sw.js</button>
+  </div>
+  <div class="diag-box" id="pwaDiagBox">جاري فحص حالة التثبيت...</div>
+ </div>
 
  <!-- 1. الصورة والمقاس -->
  <div class="section-box">
@@ -648,7 +772,6 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
    </div>
   </div>
 
-  <!-- تحريك النص داخل الزر -->
   <div class="row">
    <div class="field">
     <label>إزاحة النص أفقياً داخل الزر <span class="val" id="btnTextXVal">0%</span></label>
@@ -787,7 +910,7 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
  </div>
 
  <div class="status" id="status">
-  ارفع صورة وأدخل الرابط ثم ابدأ التصميم.
+  ارفع صورة وأدخل الرابط ثم ابدأ التصميم، أو ثبّت التطبيق على جهازك بأيقونته المخصصة.
  </div>
 
 </section>
@@ -805,13 +928,12 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
    <div class="art-title draggable" id="artTitle" title="اسحب لتحريك العنوان في أي مكان"></div>
    <button type="button" class="cta" id="ctaTop"><span class="cta-label" id="ctaTopLabel" title="اسحب لتحريك النص داخل الزر">اضغط هنا</span></button>
    <button type="button" class="cta" id="ctaBottom"><span class="cta-label" id="ctaBottomLabel" title="اسحب لتحريك النص داخل الزر">اضغط هنا</span></button>
-   <!-- الشعار في الطبقة الأولى (Top Layer) -->
    <img id="artLogo" class="art-logo draggable" alt="" title="اسحب لتحريك الشعار في أي مكان">
   </div>
  </div>
 
  <div class="status">
-  <strong>تلميح:</strong> يمكنك سحب <strong>العنوان</strong> في أي مكان على الصورة، وسحب <strong>النص داخل الزر</strong> يميناً أو يساراً أو أعلى أو أسفل، وسحب <strong>الشعار</strong> في الطبقة الأولى!
+  <strong>تلميح:</strong> يمكنك سحب <strong>العنوان</strong> في أي مكان على الصورة، وسحب <strong>النص داخل الزر</strong>، وسحب <strong>الشعار</strong> في الطبقة الأولى، وتثبيت التطبيق كأيقونة مستقلة على جهازك.
  </div>
 </section>
 
@@ -825,19 +947,320 @@ let baseImageDims = { width: 3840, height: 2160 };
 let logoImageUrl = "";
 let logoAspectRatio = 1;
 
-// إحداثيات الشعار الحرة كنسبة مئوية
+let customAppIconDataUrl = "";
+let deferredInstallPrompt = null;
+
 let logoCustomNorm = { x: 0.82, y: 0.04 };
 let isLogoLocked = false;
-
-// إحداثيات العنوان الحرة كنسبة مئوية (مركز العنوان)
 let titleCustomNorm = { x: 0.50, y: 0.19 };
 let isTitleLocked = false;
-
-// منع فتح الرابط عند سحب النص داخل الزر
 let suppressNextButtonClick = false;
 
-// استرجاع مواضع الشعار والعنوان المحفوظة إن وجدت
+function generateDefaultAppIcon(size = 512){
+ const c = document.createElement("canvas");
+ c.width = size;
+ c.height = size;
+ const ctx = c.getContext("2d");
+
+ const grad = ctx.createLinearGradient(0, 0, size, size);
+ grad.addColorStop(0, "#16203a");
+ grad.addColorStop(0.55, "#4f46e5");
+ grad.addColorStop(1, "#795cff");
+ ctx.fillStyle = grad;
+ ctx.fillRect(0, 0, size, size);
+
+ ctx.strokeStyle = "rgba(0, 245, 255, 0.75)";
+ ctx.lineWidth = Math.round(size * 0.025);
+ ctx.beginPath();
+ ctx.arc(size * 0.5, size * 0.5, size * 0.34, 0, Math.PI * 2);
+ ctx.stroke();
+
+ ctx.fillStyle = "#ffffff";
+ ctx.textAlign = "center";
+ ctx.textBaseline = "middle";
+ ctx.font = `900 ${Math.round(size * 0.24)}px 'Cairo', sans-serif`;
+ ctx.shadowColor = "rgba(0,0,0,0.5)";
+ ctx.shadowBlur = Math.round(size * 0.04);
+ ctx.fillText("4K", size * 0.5, size * 0.46);
+
+ ctx.fillStyle = "#38bdf8";
+ ctx.font = `800 ${Math.round(size * 0.11)}px 'Cairo', sans-serif`;
+ ctx.fillText("STUDIO", size * 0.5, size * 0.67);
+
+ return c.toDataURL("image/png");
+}
+
+function renderSquareIconFromSource(src, size){
+ return new Promise((resolve, reject) => {
+  const img = new Image();
+  img.onload = () => {
+   const c = document.createElement("canvas");
+   c.width = size;
+   c.height = size;
+   const ctx = c.getContext("2d");
+
+   ctx.fillStyle = "#0b1120";
+   ctx.fillRect(0, 0, size, size);
+
+   const sW = img.naturalWidth || size;
+   const sH = img.naturalHeight || size;
+   const imgRatio = sW / sH;
+   let dw, dh, dx, dy;
+
+   if(imgRatio > 1){
+    dh = size;
+    dw = size * imgRatio;
+    dx = (size - dw) / 2;
+    dy = 0;
+   }else{
+    dw = size;
+    dh = size / imgRatio;
+    dx = 0;
+    dy = (size - dh) / 2;
+   }
+
+   ctx.imageSmoothingEnabled = true;
+   ctx.imageSmoothingQuality = "high";
+   ctx.drawImage(img, dx, dy, dw, dh);
+   resolve(c.toDataURL("image/png"));
+  };
+  img.onerror = () => reject(new Error("تعذر معالجة صورة الأيقونة."));
+  img.src = src;
+ });
+}
+
+function buildManifestJsonObject(){
+ const appName = ($("appNameInput").value || "Image Rebuild Studio").trim();
+ return {
+  name: appName,
+  short_name: appName.slice(0, 18),
+  id: "./",
+  start_url: "./",
+  scope: "./",
+  display: "standalone",
+  display_override: ["window-controls-overlay", "standalone", "minimal-ui"],
+  background_color: "#080c18",
+  theme_color: "#795cff",
+  icons: [
+   {
+    src: "./icon-192.png",
+    sizes: "192x192",
+    type: "image/png",
+    purpose: "any"
+   },
+   {
+    src: "./icon-512.png",
+    sizes: "512x512",
+    type: "image/png",
+    purpose: "any"
+   },
+   {
+    src: "./icon-512.png",
+    sizes: "512x512",
+    type: "image/png",
+    purpose: "maskable"
+   }
+  ]
+ };
+}
+
+function buildServiceWorkerSource(){
+ return `const CACHE_NAME = "image-rebuild-studio-v2";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS).catch(() => {}))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys().then(keys => Promise.all(
+      keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
+    ))
+  );
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", event => {
+  if (event.request.method !== "GET") return;
+  event.respondWith(
+    caches.match(event.request).then(cached => {
+      return cached || fetch(event.request).then(response => {
+        if (response && response.status === 200 && response.type === "basic") {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone)).catch(() => {});
+        }
+        return response;
+      }).catch(() => cached);
+    })
+  );
+});
+`;
+}
+
+function updateAppIconVisuals(){
+ const appName = ($("appNameInput").value || "Image Rebuild Studio").trim();
+ const icon192 = customAppIconDataUrl || generateDefaultAppIcon(192);
+
+ $("headerAppIcon").src = icon192;
+ $("appIconPreview").src = icon192;
+ $("appIconTitleLabel").textContent = appName;
+ $("dynamicAppleIcon").href = icon192;
+ $("dynamicFavicon").href = icon192;
+ document.title = appName;
+}
+
+function updatePwaDiagnostics(){
+ const isStandalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+ const isSecure = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+ const inIframe = window.self !== window.top;
+
+ const badge = $("pwaModeBadge");
+ const box = $("pwaDiagBox");
+
+ if(isStandalone){
+  badge.textContent = "مثبّت كتطبيق ✓";
+  badge.className = "status-pill locked";
+  box.innerHTML = `<span class="diag-ok">يعمل حالياً كتطبيق مستقل</span> داخل قائمة التطبيقات بدون شريط متصفح.`;
+  return;
+ }
+
+ if(deferredInstallPrompt){
+  badge.textContent = "جاهز للتثبيت الفوري";
+  badge.className = "status-pill locked";
+  box.innerHTML = `<span class="diag-ok">المتصفح يدعم التثبيت المباشر الآن!</span> اضغط <strong>تثبيت التطبيق الآن</strong> ليظهر في قائمة التطبيقات.`;
+  return;
+ }
+
+ badge.textContent = isSecure ? "يحتاج ملفات PWA" : "يتطلب HTTPS/خادم";
+ badge.className = "status-pill unlocked";
+
+ const reasons = [];
+ if(!isSecure) reasons.push("الصفحة مفتوحة عبر <code>file://</code> أو رابط غير آمن؛ المتصفحات تمنع التثبيت من الملفات المباشرة.");
+ if(inIframe) reasons.push("الصفحة تعمل داخل إطار معاينة مضمّن؛ افتحها في نافذة مستقلة عبر <code>HTTPS</code> أو خادم محلي.");
+ reasons.push("لظهور أيقونة التطبيق في وسط التطبيقات على كل الأجهزة، اضغط <strong>تنزيل ملفات PWA الكاملة</strong> وضع الملفات في مجلد واحد على خادم/استضافة.");
+
+ box.innerHTML = `<span class="diag-warn">لماذا لم يظهر التثبيت الفوري بعد؟</span><br>` + reasons.join("<br>");
+}
+
+// تسجيل Service Worker الحقيقي إذا كان الملف مرفوعاً على خادم HTTPS/Localhost
+(async function initRealPwaIfHosted(){
+ const isSecure = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+ if(!isSecure || !("serviceWorker" in navigator)) return;
+
+ try{
+  const manifestRes = await fetch("./manifest.json", { cache: "no-store" });
+  if(manifestRes.ok){
+   $("dynamicManifestLink").href = "./manifest.json";
+  }
+ }catch(e){}
+
+ try{
+  const swRes = await fetch("./sw.js", { cache: "no-store" });
+  if(swRes.ok){
+   await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+  }
+ }catch(e){}
+})();
+
+window.addEventListener("beforeinstallprompt", e => {
+ e.preventDefault();
+ deferredInstallPrompt = e;
+ updatePwaDiagnostics();
+ $("status").textContent = "تم اكتشاف إمكانية التثبيت الفعلي! اضغط زر (تثبيت التطبيق الآن).";
+});
+
+window.addEventListener("appinstalled", () => {
+ deferredInstallPrompt = null;
+ updatePwaDiagnostics();
+ $("status").textContent = "تم تثبيت التطبيق بنجاح! ابحث عن أيقونته في قائمة التطبيقات.";
+});
+
+function triggerDownloadTextFile(content, filename, mimeType){
+ const blob = new Blob([content], { type: mimeType });
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement("a");
+ a.href = url;
+ a.download = filename;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+function triggerDownloadDataUrl(dataUrl, filename){
+ const a = document.createElement("a");
+ a.href = dataUrl;
+ a.download = filename;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+}
+
+async function downloadCompletePwaBundle(){
+ const baseSrc = customAppIconDataUrl || generateDefaultAppIcon(512);
+ const icon192 = await renderSquareIconFromSource(baseSrc, 192);
+ const icon512 = await renderSquareIconFromSource(baseSrc, 512);
+ const manifestText = JSON.stringify(buildManifestJsonObject(), null, 2);
+ const swText = buildServiceWorkerSource();
+ const pageHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+ triggerDownloadTextFile(manifestText, "manifest.json", "application/manifest+json");
+ setTimeout(() => triggerDownloadTextFile(swText, "sw.js", "application/javascript"), 220);
+ setTimeout(() => triggerDownloadDataUrl(icon192, "icon-192.png"), 440);
+ setTimeout(() => triggerDownloadDataUrl(icon512, "icon-512.png"), 660);
+ setTimeout(() => triggerDownloadTextFile(pageHtml, "index.html", "text/html;charset=utf-8"), 880);
+
+ $("status").textContent = "تم تنزيل ملفات التطبيق الكاملة (index.html + manifest.json + sw.js + icon-192.png + icon-512.png). ضعها في مجلد واحد على خادم/استضافة HTTPS لظهور التثبيت الفعلي والأيقونة في وسط التطبيقات.";
+}
+
+$("downloadPwaBundleBtn").onclick = downloadCompletePwaBundle;
+$("downloadManifestBtn").onclick = () => {
+ triggerDownloadTextFile(JSON.stringify(buildManifestJsonObject(), null, 2), "manifest.json", "application/manifest+json");
+ $("status").textContent = "تم تنزيل ملف manifest.json بنجاح.";
+};
+$("downloadSwBtn").onclick = () => {
+ triggerDownloadTextFile(buildServiceWorkerSource(), "sw.js", "application/javascript");
+ $("status").textContent = "تم تنزيل ملف Service Worker (sw.js) بنجاح.";
+};
+
+$("installAppBtn").onclick = async () => {
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+  const choice = await deferredInstallPrompt.userChoice;
+  if(choice && choice.outcome === "accepted"){
+   $("status").textContent = "جاري تثبيت التطبيق على جهازك...";
+  }else{
+   $("status").textContent = "تم إلغاء نافذة التثبيت.";
+  }
+  deferredInstallPrompt = null;
+  updatePwaDiagnostics();
+  return;
+ }
+
+ const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+ if(isIOS){
+  $("status").textContent = "على iPhone / iPad (Safari): اضغط زر المشاركة ثم اختر (إضافة إلى الشاشة الرئيسية) بعد رفع الملفات على HTTPS.";
+ }else{
+  await downloadCompletePwaBundle();
+ }
+};
+
 try{
+ const savedApp = JSON.parse(localStorage.getItem("irs_saved_app_meta") || "null");
+ if(savedApp){
+  if(savedApp.appName) $("appNameInput").value = savedApp.appName;
+  if(savedApp.iconDataUrl) customAppIconDataUrl = savedApp.iconDataUrl;
+ }
  const savedLogo = JSON.parse(localStorage.getItem("irs_saved_logo_pos") || "null");
  if(savedLogo && typeof savedLogo.x === "number" && typeof savedLogo.y === "number"){
   logoCustomNorm = { x: savedLogo.x, y: savedLogo.y };
@@ -852,7 +1275,43 @@ try{
  }
 }catch(e){}
 
-// أزرار الاختيار السريع لألوان النيون
+$("appIconInput").addEventListener("change", async e => {
+ const file = e.target.files[0];
+ if(!file) return;
+ const tempUrl = URL.createObjectURL(file);
+ try{
+  customAppIconDataUrl = await renderSquareIconFromSource(tempUrl, 512);
+  updateAppIconVisuals();
+  $("status").textContent = "تمت معالجة صورة الأيقونة. اضغط (حفظ وتطبيق الأيقونة) ثم (تنزيل ملفات PWA الكاملة).";
+ }catch(err){
+  $("status").textContent = err.message;
+ }finally{
+  URL.revokeObjectURL(tempUrl);
+ }
+});
+
+$("applyIconBtn").onclick = async () => {
+ if(!customAppIconDataUrl){
+  customAppIconDataUrl = generateDefaultAppIcon(512);
+ }
+ try{
+  customAppIconDataUrl = await renderSquareIconFromSource(customAppIconDataUrl, 512);
+ }catch(e){}
+ updateAppIconVisuals();
+ try{
+  localStorage.setItem("irs_saved_app_meta", JSON.stringify({
+   appName: ($("appNameInput").value || "Image Rebuild Studio").trim(),
+   iconDataUrl: customAppIconDataUrl
+  }));
+ }catch(e){}
+ $("status").textContent = "تم حفظ وتطبيق اسم وأيقونة التطبيق بنجاح.";
+};
+
+$("appNameInput").addEventListener("input", () => {
+ updateAppIconVisuals();
+ updatePwaDiagnostics();
+});
+
 document.querySelectorAll(".neon-dot").forEach(dot => {
  dot.addEventListener("click", () => {
   const targetInput = $(dot.dataset.target);
@@ -863,7 +1322,6 @@ document.querySelectorAll(".neon-dot").forEach(dot => {
  });
 });
 
-// سجل التراجع (Undo)
 const historyStack = [];
 let isRestoringHistory = false;
 
@@ -1008,7 +1466,6 @@ function getEffectiveButtonFont(){
  return btnFont === "same" ? $("fontFamily").value : btnFont;
 }
 
-// معادلات هندسية موحدة للمعاينة وملف الـ 4K
 function computeLayoutMetrics(width, height){
  const placement = $("placement").value;
  const isFullBottom = placement === "bottom-full";
@@ -1203,7 +1660,6 @@ function syncPreviewGeometry(){
  const titleFont = $("fontFamily").value;
  const buttonFont = getEffectiveButtonFont();
 
- // 1. الخلفية
  const bgEl = $("artBg");
  if(baseImageUrl){
   bgEl.src = baseImageUrl;
@@ -1213,7 +1669,6 @@ function syncPreviewGeometry(){
   bgEl.style.display = "none";
  }
 
- // 2. العنوان الحر + النيون
  const titleEl = $("artTitle");
  const titleNeonOn = $("titleNeonEnabled").checked;
  const titleNeonCol = $("titleNeonColor").value;
@@ -1229,7 +1684,6 @@ function syncPreviewGeometry(){
   ? buildNeonTextShadow(titleNeonCol, dispW)
   : "0 3px 14px rgba(0,0,0,.92)";
 
- // 3. الأزرار + النص المتحرك بداخلها
  const placement = $("placement").value;
  const buttonText = $("buttonText").value || "اضغط هنا";
  const btnBgColor = $("buttonColor").value;
@@ -1278,7 +1732,6 @@ function syncPreviewGeometry(){
  configureBtn($("ctaTop"), $("ctaTopLabel"), showTop, m.topY, false);
  configureBtn($("ctaBottom"), $("ctaBottomLabel"), showBottom, m.bottomY, m.isFullBottom);
 
- // 4. الشعار (الطبقة الأولى فوق الجميع)
  const logoEl = $("artLogo");
  if(logoImageUrl){
   const coords = computeLogoCoordinates(dispW, dispH, m);
@@ -1302,9 +1755,6 @@ function syncPreviewGeometry(){
  }
 }
 
-// ==========================================
-// 1) سحب وإفلات نص العنوان بحرية في أي مكان
-// ==========================================
 (function initTitleDrag(){
  const titleEl = $("artTitle");
  const artEl = $("art");
@@ -1319,7 +1769,6 @@ function syncPreviewGeometry(){
   e.preventDefault();
   dragging = true;
   titleEl.setPointerCapture(e.pointerId);
-
   startPointerX = e.clientX;
   startPointerY = e.clientY;
   startCenterX = parseFloat(titleEl.style.left) || (artEl.clientWidth * 0.5);
@@ -1386,9 +1835,6 @@ $("centerTitleBtn").onclick = () => {
  $("status").textContent = "تم توسيط العنوان أفقياً.";
 };
 
-// ==========================================
-// 2) سحب وإفلات النص داخل الزر في أي مكان
-// ==========================================
 (function initButtonTextDrag(){
  const attachDragToButtonLabel = (btnEl, labelEl) => {
   let dragging = false;
@@ -1459,9 +1905,6 @@ $("centerBtnTextBtn").onclick = () => {
  $("status").textContent = "تم توسيط النص في منتصف الزر.";
 };
 
-// ==========================================
-// 3) سحب وإفلات الشعار بحرية (الطبقة الأولى)
-// ==========================================
 (function initLogoDrag(){
  const logoEl = $("artLogo");
  const artEl = $("art");
@@ -1648,9 +2091,6 @@ function openTarget(){
  }
 }
 
-// ==========================================
-// محرك التصيير 4K المطابق للمعاينة بنسبة 100%
-// ==========================================
 function loadImagePromise(src){
  return new Promise((resolve, reject) => {
   const img = new Image();
@@ -1783,12 +2223,10 @@ async function renderFinalImage(){
  canvas.height = height;
  const ctx = canvas.getContext("2d");
 
- // 1. خلفية + صورة بوضع cover
  ctx.fillStyle = "#141b2d";
  ctx.fillRect(0, 0, width, height);
  drawCoverImage(ctx, bgImg, width, height);
 
- // 2. طبقة التدرج اللوني
  const grad = ctx.createLinearGradient(0, 0, 0, height);
  grad.addColorStop(0, "rgba(0,0,0,0.38)");
  grad.addColorStop(0.5, "rgba(0,0,0,0.14)");
@@ -1796,7 +2234,6 @@ async function renderFinalImage(){
  ctx.fillStyle = grad;
  ctx.fillRect(0, 0, width, height);
 
- // 3. العنوان في موضعه الحر الدقيق (m.titleX, m.titleY)
  const titleText = $("titleInput").value;
  if(titleText.trim()){
   ctx.save();
@@ -1832,7 +2269,6 @@ async function renderFinalImage(){
   ctx.restore();
  }
 
- // 4. الأزرار + النص في موضعه الحر داخل الزر
  const placement = $("placement").value;
  const btnBgColor = $("buttonColor").value;
  const btnTextCol = $("buttonTextColor").value;
@@ -1880,7 +2316,6 @@ async function renderFinalImage(){
    ctx.stroke();
   }
 
-  // قص الرسم داخل حدود الزر تماماً كما تفعل overflow:hidden في المعاينة
   ctx.beginPath();
   if(fullBarMode){
    ctx.rect(0, y, width, m.btnHeight);
@@ -1889,7 +2324,6 @@ async function renderFinalImage(){
   }
   ctx.clip();
 
-  // حساب إحداثيات النص داخل الزر
   const textX = btnX + effectiveBtnW * (0.5 + m.btnTextOffsetXRatio);
   const textY = y + m.btnHeight * (0.5 + m.btnTextOffsetYRatio);
 
@@ -1920,7 +2354,6 @@ async function renderFinalImage(){
   drawButtonInstance(m.bottomY, m.isFullBottom);
  }
 
- // 5. الشعار (الطبقة الأولى فوق جميع العناصر)
  if(logoImg){
   ctx.save();
   const coords = computeLogoCoordinates(width, height, m);
@@ -2041,7 +2474,8 @@ $("copyBtn").onclick = async () => {
  }
 };
 
-// التهيئة الأولية
+updateAppIconVisuals();
+updatePwaDiagnostics();
 updatePreview(true);
 </script>
 
